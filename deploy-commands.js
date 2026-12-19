@@ -1,38 +1,33 @@
-require("dotenv").config();
-const { REST, Routes, SlashCommandBuilder } = require("discord.js");
+"use strict";
 
-const commands = [
-  new SlashCommandBuilder()
-    .setName("ask")
-    .setDescription("Ask Ada AI a question")
-    .addStringOption(option =>
-      option.setName("question")
-        .setDescription("Your question")
-        .setRequired(true)
-    ),
-  new SlashCommandBuilder()
-    .setName("reset")
-    .setDescription("Reset your Ada conversation"),
-  new SlashCommandBuilder()
-    .setName("about")
-    .setDescription("Information about Ada AI"),
-].map(command => command.toJSON());
+require("dotenv").config();
+const { REST, Routes } = require("discord.js");
+const { commands } = require("./src/commands/definitions");
 
 async function deployCommands() {
-  for (const key of ["DISCORD_TOKEN", "CLIENT_ID", "GUILD_ID"]) {
-    if (!process.env[key]) throw new Error(`Missing ${key} in environment`);
-  }
+  const missing = ["DISCORD_TOKEN", "CLIENT_ID"].filter((key) => !process.env[key]);
+  if (missing.length) throw new Error(`Missing ${missing.join(", ")} in environment`);
 
   const rest = new REST({ version: "10" }).setToken(process.env.DISCORD_TOKEN);
-  console.log("Registering commands...");
-  await rest.put(
-    Routes.applicationGuildCommands(process.env.CLIENT_ID, process.env.GUILD_ID),
-    { body: commands }
-  );
+  const global = process.argv.includes("--global");
+  const body = commands;
+
+  console.log(`Registering ${body.length} commands ${global ? "globally" : "for guild"}...`);
+
+  if (global) {
+    await rest.put(Routes.applicationCommands(process.env.CLIENT_ID), { body });
+  } else {
+    if (!process.env.GUILD_ID) throw new Error("Missing GUILD_ID (or use --global)");
+    await rest.put(
+      Routes.applicationGuildCommands(process.env.CLIENT_ID, process.env.GUILD_ID),
+      { body },
+    );
+  }
+
   console.log("Commands registered successfully!");
 }
 
-deployCommands().catch(error => {
-  console.error("Command deployment failed:", error);
+deployCommands().catch((error) => {
+  console.error("Command deployment failed:", error.message);
   process.exit(1);
 });

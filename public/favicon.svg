@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ada AI">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e1b4b"/>
+      <stop offset=".55" stop-color="#6d28d9"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="50%">
+      <stop offset="0" stop-color="#7dd3fc" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+  </defs>
+
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <circle cx="32" cy="29" r="23" fill="url(#glow)"/>
+
+  <!-- circuit chip -->
+  <g stroke="#ffffff" stroke-opacity=".34" stroke-width="2" stroke-linecap="round">
+    <path d="M18 18v-4M32 18v-4M46 18v-4M18 46v4M32 46v4M46 46v4M18 18h-4M18 32h-4M18 46h-4M46 18h4M46 32h4M46 46h4"/>
+  </g>
+  <rect x="18" y="18" width="28" height="28" rx="8" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="2"/>
+
+  <!-- neural nodes and links -->
+  <g stroke="#a5f3fc" stroke-opacity=".8" stroke-width="1.6" fill="none">
+    <path d="M25 26L39 25L33 40L25 26L33 40M39 25L33 40"/>
+  </g>
+  <g fill="#e0f2fe">
+    <circle cx="25" cy="26" r="2.6"/>
+    <circle cx="39" cy="25" r="2.6"/>
+    <circle cx="33" cy="40" r="2.6"/>
+  </g>
+
+  <!-- central AI spark -->
+  <path d="M32 17l2.9 9.1L44 29l-9.1 2.9L32 41l-2.9-9.1L20 29l9.1-2.9L32 17z" fill="#ffffff" filter="url(#soft)" opacity=".75"/>
+  <path d="M32 19l2.5 7.8L42 29l-7.5 2.2L32 39l-2.5-7.8L22 29l7.5-2.2L32 19z" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: ada-ai-dashboard
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: CLIENT_ID
+        sync: false
+      - key: GUILD_ID
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: openrouter/free
+      - key: ALLOW_PAID_FALLBACK
+        value: "false"
+      - key: LOG_LEVEL
+        value: info
+      - key: MAX_HISTORY
+        value: "12"
+      - key: RATE_LIMIT_MAX
+        value: "8"

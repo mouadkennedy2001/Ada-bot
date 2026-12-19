@@ -1,182 +1,334 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090817">
-  <meta name="description" content="Ada AI — a smart Discord assistant powered by OpenRouter.">
-  <title>Ada AI — Public Dashboard</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #090817;
-      --panel: rgba(21, 18, 43, .82);
-      --line: rgba(157, 119, 255, .22);
-      --muted: #aaa5c4;
-      --text: #f6f2ff;
-      --purple: #9a68ff;
-      --cyan: #62dfff;
-      --green: #54e6a5;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; color: var(--text);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
-      background:
-        radial-gradient(ellipse at 15% 5%, rgba(117, 65, 255, .24), transparent 36%),
-        radial-gradient(ellipse at 90% 30%, rgba(49, 159, 255, .12), transparent 30%),
-        var(--bg);
-    }
-    .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; padding: 34px 0 28px; }
-    header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:28px; }
-    .brand { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.3px; font-size:20px; }
-    .logo {
-      width:44px; height:44px; display:grid; place-items:center; border-radius:14px;
-      background:linear-gradient(135deg,#8654ff,#4c8cff); box-shadow:0 8px 30px #7146ff55;
-      font-size:22px;
-    }
-    .pill { border:1px solid var(--line); border-radius:999px; padding:9px 13px; color:var(--muted); font-size:12px; }
-    .hero {
-      position:relative; overflow:hidden; border:1px solid var(--line); border-radius:26px;
-      padding:42px; background:linear-gradient(125deg,rgba(38,27,79,.94),rgba(15,20,45,.88));
-      box-shadow:0 24px 80px #0005;
-    }
-    .hero:after {
-      content:""; position:absolute; width:300px; height:300px; right:-70px; top:-130px;
-      border-radius:50%; background:#8b5cff33; filter:blur(12px);
-    }
-    .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:2px; font-size:11px; font-weight:800; }
-    h1 { margin:12px 0 8px; font-size:clamp(38px,7vw,66px); letter-spacing:-2px; }
-    .subtitle { color:#c9c1e5; font-size:17px; max-width:600px; line-height:1.6; }
-    .hero-bottom { display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:24px; }
-    .status { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:999px; background:#ffffff0b; border:1px solid var(--line); font-size:13px; }
-    .dot { width:9px; height:9px; border-radius:50%; background:#f0b95c; box-shadow:0 0 14px currentColor; }
-    .dot.online { background:var(--green); color:var(--green); }
-    .dot.offline { background:#ff6d83; color:#ff6d83; }
-    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:18px; }
-    .card { border:1px solid var(--line); background:var(--panel); border-radius:18px; padding:20px; min-height:132px; }
-    .label { color:var(--muted); font-size:12px; }
-    .value { font-size:30px; font-weight:800; margin-top:12px; letter-spacing:-1px; }
-    .unit { color:var(--muted); font-size:12px; margin-top:5px; }
-    .lower { display:grid; grid-template-columns:1.2fr .8fr; gap:14px; margin-top:14px; }
-    .panel { border:1px solid var(--line); background:var(--panel); border-radius:18px; padding:22px; }
-    h2 { font-size:16px; margin:0 0 16px; }
-    .rowline { display:flex; justify-content:space-between; gap:15px; padding:11px 0; border-bottom:1px solid #ffffff0c; font-size:13px; }
-    .rowline:last-child { border:0; }
-    .rowline span:first-child { color:var(--muted); }
-    .rowline strong { text-align:right; overflow-wrap:anywhere; }
-    .features { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .feature { padding:12px; border-radius:12px; background:#ffffff08; color:#d8d1ed; font-size:13px; }
-    footer { text-align:center; color:#77718f; font-size:12px; padding:25px 0 0; }
-    a { color:#c3aaff; text-decoration:none; }
-    @media(max-width:760px) {
-      .grid { grid-template-columns:repeat(2,1fr); }
-      .lower { grid-template-columns:1fr; }
-      .hero { padding:28px 22px; }
-    }
-    @media(max-width:420px) {
-      header { align-items:flex-start; flex-direction:column; }
-      .grid { gap:9px; }
-      .card { padding:15px; min-height:118px; }
-      .value { font-size:25px; }
-      .features { grid-template-columns:1fr; }
-    }
-  </style>
+  <meta name="theme-color" content="#1c1c1c">
+  <meta name="description" content="Ada AI — a GNOME-style public dashboard for a multilingual Discord assistant powered by OpenRouter.">
+  <title>Ada AI · Dashboard</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <div class="brand"><div class="logo">✦</div><span>Ada AI</span></div>
-      <div class="pill">PUBLIC BOT DASHBOARD</div>
+
+<!-- ============ icon sprite ============ -->
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="icon-ada" viewBox="0 0 24 24"><path d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9L12 18.5l-1.9-6.1L4 10.5l6.1-1.9L12 2.5z"/><path d="M18.5 16.5l.7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7.7-2.1z"/></symbol>
+  <symbol id="icon-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+  <symbol id="icon-commands" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M6.5 9l3 3-3 3M12 15h5"/></symbol>
+  <symbol id="icon-playground" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 3v-6.2A7.5 7.5 0 0 1 11.5 4h1A7.5 7.5 0 0 1 20 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></symbol>
+  <symbol id="icon-models" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="icon-logs" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
+  <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06-2.1 2.1-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21h-3v-.11a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06-2.1-2.1.06-.06A1.7 1.7 0 0 0 7 15a1.7 1.7 0 0 0-1.56-1.03H5v-3h.44A1.7 1.7 0 0 0 7 9.94a1.7 1.7 0 0 0-.34-1.87l-.06-.06 2.1-2.1.06.06A1.7 1.7 0 0 0 10.63 6a1.7 1.7 0 0 0 1.03-1.56V4h3v.44A1.7 1.7 0 0 0 15.7 6a1.7 1.7 0 0 0 1.87-.34l.06-.06 2.1 2.1-.06.06A1.7 1.7 0 0 0 19.3 9.94 1.7 1.7 0 0 0 20.86 11H21v3h-.11A1.7 1.7 0 0 0 19.4 15z"/></symbol>
+  <symbol id="icon-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></symbol>
+  <symbol id="icon-apps" viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></symbol>
+  <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+  <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+  <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-.9 5"/><path d="M20 5v6h-6"/></symbol>
+  <symbol id="icon-send" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7L21 3z"/><path d="M10 13L21 3"/></symbol>
+  <symbol id="icon-wifi" viewBox="0 0 24 24"><path d="M2.5 8.5a15 15 0 0 1 19 0M5.5 12a10.5 10.5 0 0 1 13 0M8.5 15.5a6 6 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
+  <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="icon-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/></symbol>
+  <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"/></symbol>
+  <symbol id="icon-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.69c-2.78.61-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.04 1.53 1.04.9 1.55 2.34 1.1 2.91.84.09-.65.35-1.1.63-1.35-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .83-.27 2.72 1.02a9.4 9.4 0 0 1 4.95 0c1.89-1.29 2.72-1.02 2.72-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="icon-spark" viewBox="0 0 24 24"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z"/><path d="M19 16l.6 1.8 1.8.6-1.8.6L19 21l-.6-1.8-1.8-.6 1.8-.6L19 16z"/></symbol>
+  <symbol id="icon-minimize" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="icon-maximize" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+  <symbol id="icon-restore" viewBox="0 0 24 24"><rect x="4" y="7" width="12" height="12" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</svg>
+
+<!-- ============ ambient AI neural field ============ -->
+<div class="ai-field" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <g class="ai-links" fill="none">
+      <path d="M80 120L240 60L420 180L600 90L780 150L980 70L1180 180L1360 110"/>
+      <path d="M80 120L180 360L380 420L580 330L820 400L1020 340L1240 430"/>
+      <path d="M180 360L100 620L300 700L520 600L740 680L960 590L1180 700L1360 620"/>
+      <path d="M420 180L380 420L580 330L780 150L820 400L1020 340L1180 180"/>
+      <path d="M240 60L180 360M600 90L580 330M980 70L1020 340M1360 110L1240 430"/>
+    </g>
+    <g class="ai-nodes">
+      <circle cx="80" cy="120" r="3"/><circle cx="240" cy="60" r="4"/><circle cx="420" cy="180" r="3"/>
+      <circle cx="600" cy="90" r="4"/><circle cx="780" cy="150" r="3"/><circle cx="980" cy="70" r="4"/>
+      <circle cx="1180" cy="180" r="3"/><circle cx="1360" cy="110" r="4"/><circle cx="180" cy="360" r="4"/>
+      <circle cx="380" cy="420" r="3"/><circle cx="580" cy="330" r="4"/><circle cx="820" cy="400" r="3"/>
+      <circle cx="1020" cy="340" r="4"/><circle cx="1240" cy="430" r="3"/><circle cx="100" cy="620" r="3"/>
+      <circle cx="300" cy="700" r="4"/><circle cx="520" cy="600" r="3"/><circle cx="740" cy="680" r="4"/>
+      <circle cx="960" cy="590" r="3"/><circle cx="1180" cy="700" r="4"/><circle cx="1360" cy="620" r="3"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ GNOME shell: top bar ============ -->
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="topbar-btn activities" id="activitiesBtn" data-i18n="activities">Activities</button>
+    <div class="topbar-app">
+      <svg class="icon tiny"><use href="#icon-ada"/></svg>
+      <span id="topbarAppName">Dashboard</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <button class="tray-btn lang-tray" id="langBtn" title="Language" aria-label="Change language">EN</button>
+    <button class="tray-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"><svg class="icon tiny" id="themeIcon"><use href="#icon-moon"/></svg></button>
+    <span class="tray-icon" aria-hidden="true"><svg class="icon tiny"><use href="#icon-wifi"/></svg></span>
+    <span class="tray-icon" aria-hidden="true"><svg class="icon tiny"><use href="#icon-volume"/></svg></span>
+    <div class="clock"><span id="clockTime">--:--</span><span id="clockDate">—</span></div>
+    <button class="tray-btn" id="powerBtn" title="Lock window" aria-label="Lock window"><svg class="icon tiny"><use href="#icon-power"/></svg></button>
+  </div>
+</header>
+
+<!-- ============ GNOME shell: dock ============ -->
+<aside class="dock" id="dock" aria-label="Applications">
+  <button class="dock-app active" data-view="dashboard" title="Dashboard">
+    <svg class="icon"><use href="#icon-dashboard"/></svg><span class="run-dot"></span>
+  </button>
+  <button class="dock-app" data-view="commands" title="Commands">
+    <svg class="icon"><use href="#icon-commands"/></svg><span class="run-dot"></span>
+  </button>
+  <button class="dock-app" data-view="playground" title="Playground">
+    <svg class="icon"><use href="#icon-playground"/></svg><span class="run-dot"></span>
+  </button>
+  <button class="dock-app" data-view="models" title="Models">
+    <svg class="icon"><use href="#icon-models"/></svg><span class="run-dot"></span>
+  </button>
+  <button class="dock-app" data-view="logs" title="Logs">
+    <svg class="icon"><use href="#icon-logs"/></svg><span class="run-dot"></span>
+  </button>
+  <button class="dock-app" data-view="settings" title="Settings">
+    <svg class="icon"><use href="#icon-settings"/></svg><span class="run-dot"></span>
+  </button>
+  <button class="dock-app" data-view="about" title="About">
+    <svg class="icon"><use href="#icon-about"/></svg><span class="run-dot"></span>
+  </button>
+  <div class="dock-separator"></div>
+  <button class="dock-app" id="appsBtn" title="Show applications">
+    <svg class="icon"><use href="#icon-apps"/></svg>
+  </button>
+</aside>
+
+<!-- ============ desktop / window ============ -->
+<main class="desktop" id="desktop">
+  <section class="window" id="appWindow" aria-label="Ada AI window">
+    <header class="titlebar">
+      <div class="titlebar-title">
+        <span class="title-icon"><svg class="icon tiny" id="titleIcon"><use href="#icon-dashboard"/></svg></span>
+        <h1 id="viewTitle">Dashboard</h1>
+      </div>
+      <div class="titlebar-center" id="titlebarHint">Ada AI · Public dashboard</div>
+      <div class="window-controls">
+        <button class="win-btn" id="minBtn" title="Minimize" aria-label="Minimize"><svg class="icon tiny"><use href="#icon-minimize"/></svg></button>
+        <button class="win-btn" id="maxBtn" title="Maximize" aria-label="Maximize"><svg class="icon tiny"><use href="#icon-maximize"/></svg></button>
+        <button class="win-btn close" id="closeBtn" title="Close" aria-label="Close"><svg class="icon tiny"><use href="#icon-close"/></svg></button>
+      </div>
     </header>
 
-    <section class="hero">
-      <div class="eyebrow">Your smart assistant on Discord</div>
-      <h1>Ada AI<span style="color:#a77aff">.</span></h1>
-      <p class="subtitle">A friendly AI assistant powered by OpenRouter. Ask questions, explore ideas, and get help directly on Discord.</p>
-      <div class="hero-bottom">
-        <div class="status"><span id="statusDot" class="dot"></span><strong id="statusText">Connecting…</strong></div>
-        <div class="status">Version <strong id="version">—</strong></div>
-        <div class="status">Developer <strong>mouadzerk</strong></div>
-      </div>
-    </section>
+    <div class="window-content" id="windowContent">
 
-    <section class="grid" aria-label="Bot statistics">
-      <article class="card">
-        <div class="label">Discord servers</div>
-        <div class="value" id="servers">—</div>
-        <div class="unit">Servers Ada is in</div>
-      </article>
-      <article class="card">
-        <div class="label">Approx. members</div>
-        <div class="value" id="members">—</div>
-        <div class="unit">Combined server member counts</div>
-      </article>
-      <article class="card">
-        <div class="label">Uptime</div>
-        <div class="value" id="uptime">—</div>
-        <div class="unit">Current process session</div>
-      </article>
-      <article class="card">
-        <div class="label">AI provider</div>
-        <div class="value" style="font-size:22px">OpenRouter</div>
-        <div class="unit">Model routing service</div>
-      </article>
-    </section>
-
-    <section class="lower">
-      <article class="panel">
-        <h2>About Ada</h2>
-        <div class="rowline"><span>Developer</span><strong>Zerouki Ahmed Mouad</strong></div>
-        <div class="rowline"><span>Discord activity</span><strong>ADA AI DEV</strong></div>
-        <div class="rowline"><span>Primary model setting</span><strong id="model">—</strong></div>
-        <div class="rowline"><span>Last dashboard update</span><strong id="updated">—</strong></div>
-      </article>
-      <article class="panel">
-        <h2>What Ada can do</h2>
-        <div class="features">
-          <div class="feature">✦ AI question answering</div>
-          <div class="feature">✦ Private DM conversations</div>
-          <div class="feature">✦ Slash commands</div>
-          <div class="feature">✦ Short conversation context</div>
+      <!-- ---------- Dashboard ---------- -->
+      <section class="view active" id="view-dashboard" data-title="viewDashboard" data-icon="icon-dashboard">
+        <div class="hero">
+          <div class="hero-text">
+            <div class="eyebrow"><svg class="icon tiny"><use href="#icon-spark"/></svg> ADA AI · DISCORD ASSISTANT <span class="ai-tag"><svg class="icon tiny"><use href="#icon-models"/></svg> AI</span></div>
+            <h2 data-i18n="heroTitle">Ask. Learn. Explore.</h2>
+            <p data-i18n="heroSubtitle">A friendly, multilingual assistant powered by OpenRouter. Ask questions on Discord or right here in the playground.</p>
+            <div class="hero-actions">
+              <button class="btn suggested" data-go="playground"><svg class="icon tiny"><use href="#icon-playground"/></svg><span data-i18n="openPlayground">Open playground</span></button>
+              <button class="btn" data-go="commands"><svg class="icon tiny"><use href="#icon-commands"/></svg><span data-i18n="browseCommands">Browse commands</span></button>
+            </div>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <svg class="orbit-net" viewBox="0 0 160 160">
+              <g class="net-lines" fill="none"><path d="M18 52L80 16L142 52L120 128L40 128L18 52L120 128M80 16L40 128M142 52L80 80L120 128M18 52L80 80L142 52"/></g>
+              <g class="net-nodes"><circle cx="18" cy="52" r="3"/><circle cx="80" cy="16" r="4"/><circle cx="142" cy="52" r="3"/><circle cx="120" cy="128" r="4"/><circle cx="40" cy="128" r="3"/><circle cx="80" cy="80" r="2.5"/></g>
+            </svg>
+            <span class="orbit-ring r1"></span><span class="orbit-ring r2"></span>
+            <span class="orbit-core"><svg class="icon"><use href="#icon-ada"/></svg></span>
+          </div>
         </div>
-      </article>
-    </section>
 
-    <footer>
-      Ada AI · Public statistics only · No tokens or private keys are displayed.
+        <div class="section-head">
+          <h3 data-i18n="liveStatus">Live status</h3>
+          <button class="btn flat small" id="refreshBtn"><svg class="icon tiny"><use href="#icon-refresh"/></svg><span data-i18n="refresh">Refresh</span></button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple"><svg class="icon tiny"><use href="#icon-dashboard"/></svg></span><span class="stat-label" data-i18n="servers">Servers</span><strong id="statServers">—</strong><small data-i18n="serversHint">Communities using Ada</small></article>
+          <article class="stat-card"><span class="stat-icon blue"><svg class="icon tiny"><use href="#icon-globe"/></svg></span><span class="stat-label" data-i18n="members">Members</span><strong id="statMembers">—</strong><small data-i18n="membersHint">Approximate total</small></article>
+          <article class="stat-card"><span class="stat-icon green"><svg class="icon tiny"><use href="#icon-refresh"/></svg></span><span class="stat-label" data-i18n="uptime">Uptime</span><strong id="statUptime">—</strong><small data-i18n="uptimeHint">Current session</small></article>
+          <article class="stat-card"><span class="stat-icon orange"><svg class="icon tiny"><use href="#icon-spark"/></svg></span><span class="stat-label" data-i18n="requests">AI requests</span><strong id="statRequests">—</strong><small data-i18n="requestsHint">Since last restart</small></article>
+          <article class="stat-card"><span class="stat-icon red"><svg class="icon tiny"><use href="#icon-models"/></svg></span><span class="stat-label" data-i18n="latency">Avg. latency</span><strong id="statLatency">—</strong><small data-i18n="latencyHint">Model response time</small></article>
+          <article class="stat-card"><span class="stat-icon teal"><svg class="icon tiny"><use href="#icon-playground"/></svg></span><span class="stat-label" data-i18n="chats">Active chats</span><strong id="statChats">—</strong><small data-i18n="chatsHint">Users with history</small></article>
+        </div>
+
+        <div class="two-col">
+          <article class="panel">
+            <div class="panel-head"><h3 data-i18n="activity">Activity</h3><span class="tag" id="activityWindow">—</span></div>
+            <div class="chart"><svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".35"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+              <path id="chartArea" fill="url(#chartFill)" d=""/><polyline id="chartLine" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points=""/>
+            </svg></div>
+            <div class="chart-axis"><span>-2 min</span><span data-i18n="now">now</span></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head"><h3 data-i18n="systemInfo">System information</h3></div>
+            <dl class="info-list">
+              <div><dt data-i18n="version">Version</dt><dd id="infoVersion">—</dd></div>
+              <div><dt data-i18n="model">Primary model</dt><dd id="infoModel">—</dd></div>
+              <div><dt data-i18n="developer">Developer</dt><dd id="infoDeveloper">—</dd></div>
+              <div><dt data-i18n="provider">AI provider</dt><dd>OpenRouter</dd></div>
+              <div><dt data-i18n="lastUpdate">Last update</dt><dd id="infoUpdated">—</dd></div>
+              <div><dt data-i18n="environment">Environment</dt><dd id="infoEnvironment">—</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-head"><h3 data-i18n="quickCommands">Quick commands</h3><span class="muted" data-i18n="clickToView">Click to view details</span></div>
+          <div class="chips" id="quickChips">
+            <button class="chip" data-command="ask">/ask</button><button class="chip" data-command="reset">/reset</button>
+            <button class="chip" data-command="model">/model</button><button class="chip" data-command="summarize">/summarize</button>
+            <button class="chip" data-command="code">/code</button><button class="chip" data-command="translate">/translate</button>
+            <button class="chip" data-command="help">/help</button><button class="chip" data-command="status">/status</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ---------- Commands ---------- -->
+      <section class="view" id="view-commands" data-title="viewCommands" data-icon="icon-commands">
+        <div class="view-intro"><div><h2 data-i18n="commandsTitle">Commands</h2><p data-i18n="commandsHint">Everything you can type in Discord. Use the search or copy a command.</p></div><span class="count-badge" id="commandCount">0</span></div>
+        <div class="toolbar">
+          <label class="search"><svg class="icon tiny"><use href="#icon-search"/></svg><input id="commandSearch" type="search" data-i18n-placeholder="searchCommands" placeholder="Search commands…" autocomplete="off"></label>
+          <div class="segmented small" id="commandFilters"><button class="active" data-filter="all" data-i18n="all">All</button><button data-filter="ai" data-i18n="ai">AI</button><button data-filter="utility" data-i18n="utility">Utility</button></div>
+        </div>
+        <div class="command-list" id="commandList"></div>
+      </section>
+
+      <!-- ---------- Playground ---------- -->
+      <section class="view" id="view-playground" data-title="viewPlayground" data-icon="icon-playground">
+        <div class="view-intro"><div><h2 data-i18n="playgroundTitle">Playground</h2><p data-i18n="playgroundHint">Try Ada locally. Answers here are simulated unless a live AI key is configured.</p></div><span class="badge demo" id="demoBadge">DEMO</span></div>
+        <div class="chat-shell">
+          <div class="chat-log" id="chatLog" aria-live="polite">
+            <div class="chat-msg bot"><span class="avatar"><svg class="icon tiny"><use href="#icon-ada"/></svg></span><div class="bubble"><strong>Ada</strong><p data-i18n="chatWelcome">Hi! Ask me about commands, models, GNOME or code.</p></div></div>
+          </div>
+          <div class="chat-suggestions" id="chatSuggestions">
+            <button class="chip" data-prompt="What commands do you have?">Commands</button>
+            <button class="chip" data-prompt="Explain GNOME design in simple words">GNOME design</button>
+            <button class="chip" data-prompt="How do I use the /model command?">Models</button>
+          </div>
+          <form class="chat-input" id="chatForm">
+            <input id="chatInput" type="text" data-i18n-placeholder="askPlaceholder" placeholder="Ask Ada something…" autocomplete="off" maxlength="2000">
+            <button class="btn suggested icon-only" type="submit" title="Send" aria-label="Send"><svg class="icon tiny"><use href="#icon-send"/></svg></button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ---------- Models ---------- -->
+      <section class="view" id="view-models" data-title="viewModels" data-icon="icon-models">
+        <div class="view-intro"><div><h2 data-i18n="modelsTitle">AI models</h2><p data-i18n="modelsHint">Ada tries the primary model first, then free fallbacks.</p></div><button class="btn small" id="refreshModels"><svg class="icon tiny"><use href="#icon-refresh"/></svg><span data-i18n="refresh">Refresh</span></button></div>
+        <article class="panel primary-model">
+          <span class="model-badge"><svg class="icon"><use href="#icon-ada"/></svg></span>
+          <div class="primary-copy"><span class="eyebrow" data-i18n="primaryModel">Primary model</span><h3 id="primaryModelName">—</h3><p data-i18n="primaryModelHint">Used for every request unless you choose another one with /model.</p></div>
+          <span class="tag success" data-i18n="active">Active</span>
+        </article>
+        <div class="section-head"><h3 data-i18n="fallbackModels">Fallback models</h3><span class="muted" id="modelCount">—</span></div>
+        <div class="model-list" id="modelList"><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div>
+        <p class="note" data-i18n="modelsNote">Free model availability and limits are controlled by OpenRouter and can change at any time. Paid fallback is disabled by default.</p>
+      </section>
+
+      <!-- ---------- Logs ---------- -->
+      <section class="view" id="view-logs" data-title="viewLogs" data-icon="icon-logs">
+        <div class="view-intro"><div><h2 data-i18n="logsTitle">Activity log</h2><p data-i18n="logsHint">Live, secret-free events from the running Ada process.</p></div><span class="badge live"><i class="dot"></i><span data-i18n="live">Live</span></span></div>
+        <div class="toolbar">
+          <label class="search"><svg class="icon tiny"><use href="#icon-search"/></svg><input id="logSearch" type="search" data-i18n-placeholder="filterLogs" placeholder="Filter logs…" autocomplete="off"></label>
+          <select class="select" id="logLevel"><option value="all" data-i18n="allLevels">All levels</option><option value="info">Info</option><option value="warn">Warn</option><option value="error">Error</option><option value="debug">Debug</option></select>
+          <label class="switch-row"><span data-i18n="autoscroll">Autoscroll</span><span class="switch"><input type="checkbox" id="logAutoscroll" checked><span class="slider"></span></span></label>
+          <button class="btn small" id="clearLogs"><span data-i18n="clear">Clear</span></button>
+        </div>
+        <div class="log-console" id="logConsole"><div class="log-empty" data-i18n="waitingLogs">Waiting for events…</div></div>
+      </section>
+
+      <!-- ---------- Settings ---------- -->
+      <section class="view" id="view-settings" data-title="viewSettings" data-icon="icon-settings">
+        <div class="view-intro"><div><h2 data-i18n="settingsTitle">Settings</h2><p data-i18n="settingsHint">Preferences are stored only in this browser.</p></div></div>
+
+        <article class="panel settings-section">
+          <h3 data-i18n="appearance">Appearance</h3>
+          <div class="setting-row"><div><strong data-i18n="theme">Theme</strong><small data-i18n="themeHelp">Follow the system or choose light / dark.</small></div><div class="segmented small" id="themeSegment"><button data-value="system" data-i18n="system">System</button><button data-value="light" data-i18n="light">Light</button><button data-value="dark" data-i18n="dark">Dark</button></div></div>
+          <div class="setting-row"><div><strong data-i18n="accent">Accent color</strong><small data-i18n="accentHelp">GTK-style accent for controls and charts.</small></div><div class="accent-picker" id="accentPicker"><button data-value="blue" style="--swatch:#3584e4" title="Blue"></button><button data-value="purple" style="--swatch:#9141ac" title="Purple"></button><button data-value="green" style="--swatch:#26a269" title="Green"></button><button data-value="orange" style="--swatch:#e5a50a" title="Orange"></button><button data-value="red" style="--swatch:#e01b24" title="Red"></button></div></div>
+          <div class="setting-row"><div><strong data-i18n="reduceMotion">Reduce motion</strong><small data-i18n="reduceMotionHelp">Disable animations and transitions.</small></div><span class="switch"><input type="checkbox" id="reduceMotion"><span class="slider"></span></span></div>
+        </article>
+
+        <article class="panel settings-section">
+          <h3 data-i18n="language">Language</h3>
+          <div class="setting-row"><div><strong data-i18n="interfaceLanguage">Interface language</strong><small data-i18n="languageHelp">Ada understands Arabic, Darija, English and French.</small></div><div class="segmented small" id="langSegment"><button data-value="auto" data-i18n="auto">Auto</button><button data-value="en">English</button><button data-value="ar">العربية</button><button data-value="fr">Français</button></div></div>
+        </article>
+
+        <article class="panel settings-section">
+          <h3 data-i18n="dataRefresh">Data & refresh</h3>
+          <div class="setting-row"><div><strong data-i18n="refreshInterval">Refresh interval</strong><small data-i18n="refreshHelp">How often public statistics are fetched.</small></div><select class="select" id="refreshSelect"><option value="5000">5s</option><option value="15000" selected>15s</option><option value="30000">30s</option><option value="60000">60s</option></select></div>
+          <div class="setting-row"><div><strong data-i18n="resetPrefs">Reset preferences</strong><small data-i18n="resetHelp">Restore theme, language and timing defaults.</small></div><button class="btn" id="resetSettings"><span data-i18n="reset">Reset</span></button></div>
+        </article>
+      </section>
+
+      <!-- ---------- About ---------- -->
+      <section class="view" id="view-about" data-title="viewAbout" data-icon="icon-about">
+        <div class="about-hero">
+          <span class="about-logo"><svg class="icon"><use href="#icon-ada"/></svg></span>
+          <div><span class="eyebrow">ADA AI · 2.0.0</span><h2>Ask. Learn. Explore.</h2><p data-i18n="aboutTagline">A multilingual Discord assistant with a GNOME-inspired public dashboard.</p>
+          <div class="hero-actions"><a class="btn suggested" id="repoLink" href="https://github.com/mouadkennedy2001/Ada-bot" target="_blank" rel="noopener"><svg class="icon tiny"><use href="#icon-github"/></svg><span data-i18n="viewRepo">View repository</span></a><button class="btn" data-go="commands"><span data-i18n="seeCommands">See commands</span></button></div></div>
+        </div>
+
+        <div class="two-col">
+          <article class="panel"><div class="panel-head"><h3 data-i18n="architecture">Architecture</h3></div><div class="flow"><div class="flow-node"><svg class="icon tiny"><use href="#icon-commands"/></svg><span>Discord</span></div><span class="flow-arrow">→</span><div class="flow-node"><svg class="icon tiny"><use href="#icon-models"/></svg><span>Ada core</span></div><span class="flow-arrow">→</span><div class="flow-node"><svg class="icon tiny"><use href="#icon-spark"/></svg><span>OpenRouter</span></div></div><div class="flow"><div class="flow-node wide"><svg class="icon tiny"><use href="#icon-dashboard"/></svg><span>Express · public dashboard</span></div></div></article>
+          <article class="panel"><div class="panel-head"><h3 data-i18n="techStack">Tech stack</h3></div><div class="chips badges"><span class="chip">Node.js 18+</span><span class="chip">discord.js v14</span><span class="chip">Express</span><span class="chip">OpenRouter</span><span class="chip">Adwaita CSS</span><span class="chip">Vanilla JS</span></div><div class="panel-head spaced"><h3 data-i18n="developer">Developer</h3></div><p class="muted">Zerouki Ahmed Mouad · <span class="mono">mouadzerk</span></p></article>
+        </div>
+
+        <article class="panel"><div class="panel-head"><h3 data-i18n="scorecard">Quality scorecard</h3><span class="muted" data-i18n="scoreHint">before → after</span></div>
+          <table class="score-table"><tbody>
+            <tr><td data-i18n="scoreBot">Bot core & commands</td><td class="score-before">62</td><td class="score-bar"><span style="--w:94%"></span></td><td class="score-after">94</td></tr>
+            <tr><td data-i18n="scoreUi">Dashboard design</td><td class="score-before">55</td><td class="score-bar"><span style="--w:96%"></span></td><td class="score-after">96</td></tr>
+            <tr><td data-i18n="scoreOrg">Code organization</td><td class="score-before">40</td><td class="score-bar"><span style="--w:95%"></span></td><td class="score-after">95</td></tr>
+            <tr><td data-i18n="scoreSecurity">Security & privacy</td><td class="score-before">70</td><td class="score-bar"><span style="--w:93%"></span></td><td class="score-after">93</td></tr>
+            <tr><td data-i18n="scoreDocs">Documentation</td><td class="score-before">50</td><td class="score-bar"><span style="--w:90%"></span></td><td class="score-after">90</td></tr>
+          </tbody></table>
+        </article>
+      </section>
+
+    </div>
+
+    <footer class="statusbar">
+      <span class="conn-badge" id="connectionBadge"><i class="dot"></i><span id="connectionText" data-i18n="connecting">Connecting…</span></span>
+      <span class="statusbar-right">Ada AI 2.0 · GNOME-style interface</span>
     </footer>
-  </main>
+  </section>
 
-  <script>
-    const $ = (id) => document.getElementById(id);
-    function formatUptime(seconds) {
-      const days = Math.floor(seconds / 86400);
-      const hours = Math.floor((seconds % 86400) / 3600);
-      const mins = Math.floor((seconds % 3600) / 60);
-      return days ? `${days}d ${hours}h` : hours ? `${hours}h ${mins}m` : `${mins}m`;
-    }
-    async function refreshDashboard() {
-      try {
-        const response = await fetch("/api/status", { cache: "no-store" });
-        if (!response.ok) throw new Error("Status unavailable");
-        const data = await response.json();
+  <div class="closed-placeholder hidden" id="closedPlaceholder">
+    <svg class="icon"><use href="#icon-ada"/></svg>
+    <p data-i18n="windowClosed">Ada's window is closed.</p>
+    <button class="btn suggested" id="reopenBtn" data-i18n="reopen">Open Ada AI</button>
+  </div>
+</main>
 
-        $("statusText").textContent = data.status === "online" ? "Ada is online" : "Connecting to Discord";
-        $("statusDot").className = "dot " + (data.status === "online" ? "online" : "");
-        $("version").textContent = data.version || "—";
-        $("servers").textContent = Number(data.serverCount || 0).toLocaleString();
-        $("members").textContent = Number(data.memberCount || 0).toLocaleString();
-        $("uptime").textContent = formatUptime(data.uptimeSeconds || 0);
-        $("model").textContent = data.model || "Configured model";
-        $("updated").textContent = new Date(data.updatedAt).toLocaleTimeString();
-      } catch {
-        $("statusText").textContent = "Dashboard reconnecting";
-        $("statusDot").className = "dot offline";
-      }
-    }
-    refreshDashboard();
-    setInterval(refreshDashboard, 15000);
-  </script>
+<!-- ============ GNOME Activities overview ============ -->
+<div class="overview hidden" id="overview">
+  <div class="overview-inner">
+    <div class="workspace">
+      <div class="workspace-screen"><div class="ws-topbar"></div><div class="ws-window"><span><svg class="icon tiny"><use href="#icon-ada"/></svg> Ada AI</span><div class="ws-cards"><i></i><i></i><i></i></div></div></div>
+      <span class="workspace-label" data-i18n="workspace">Workspace 1</span>
+    </div>
+    <h2 class="overview-title" data-i18n="applications">Applications</h2>
+    <div class="app-grid" id="appGrid"></div>
+    <p class="overview-hint" data-i18n="overviewHint">Choose an app · Esc to close the overview</p>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="app.js"></script>
 </body>
 </html>

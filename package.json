@@ -1,17 +1,24 @@
 {
-  "name": "ada-bot",
-  "version": "1.0.0",
-  "description": "",
+  "name": "ada-ai-discord-bot",
+  "version": "2.0.0",
+  "description": "Ada AI Discord bot with a GNOME-style public dashboard",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "preview": "node -e \"process.env.DEMO_MODE='true';require('./src/app').start()\"",
+    "deploy-commands": "node deploy-commands.js",
+    "deploy-commands:global": "node deploy-commands.js --global",
+    "check": "node --check index.js && node --check deploy-commands.js && node --check src/app.js && node --check src/server.js && node --check src/bot.js && node --check src/config.js && node --check src/logger.js && node --check src/metrics.js && node --check src/rate-limit.js && node --check src/conversations.js && node --check src/demo.js && node --check src/ai/openrouter.js && node --check src/commands/definitions.js && node --check src/commands/handlers.js && node --check src/events/ready.js && node --check src/events/interactionCreate.js && node --check src/events/messageCreate.js && node --check public/app.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["discord-bot", "openrouter", "dashboard", "gnome", "adwaita"],
+  "author": "mouadzerk",
+  "license": "MIT",
   "dependencies": {
-    "discord.js": "^14.28.1",
-    "dotenv": "^18.0.10"
+    "discord.js": "^14.19.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
   }
 }
